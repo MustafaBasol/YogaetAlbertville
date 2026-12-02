@@ -16,6 +16,7 @@ Remplacement du site actuel <https://www.yogaetviealbertville.fr/> (Joomla 2.5, 
 6. [Expérience d'édition (administrateurs de l'association)](#expérience-dédition)
 7. [Contenu de démonstration](#contenu-de-démonstration)
 8. [Aperçu client statique (Vercel)](#aperçu-client-statique-vercel)
+   · [Démonstration locale complète (LocalWP)](#démonstration-locale-complète-localwp-windows)
 9. [Ce qu'il reste à obtenir du client](#ce-quil-reste-à-obtenir-du-client)
 10. [Mise en production chez OVH (plus tard)](#mise-en-production-chez-ovh-plus-tard)
 11. [Sécurité](#sécurité)
@@ -46,6 +47,7 @@ Le dépôt ne contient **que notre code** (thème, extension, outillage, documen
 │   ├── validate-theme.php        Validation statique du thème (CI)
 │   ├── router.php                Routeur du serveur PHP intégré (aperçu local)
 │   ├── export-static-preview.sh  Export HTML statique jetable pour aperçu client (voir docs/client-preview.md)
+│   ├── localwp/                  Démonstration complète hors ligne sous LocalWP (paquet d'import, scripts, tests — voir docs/windows-localwp-setup.md)
 │   ├── demo-content/images/      Illustrations générées pour la démo (libres de droits)
 │   └── qa/                       Captures multi-écrans, axe-core, validation des blocs dans l'éditeur, post-traitement de l'export statique
 ├── preview-dist/                 Export statique généré (jetable, régénérable — voir docs/client-preview.md)
@@ -197,6 +199,16 @@ Déploiement Vercel (aucune étape de build : Vercel ne peut pas exécuter notre
 Le lien généré (`https://….vercel.app`) est en `noindex` (balise + `robots.txt` + en-tête
 `X-Robots-Tag`) : à ne partager qu'avec le client, pas à publier. Le formulaire de contact y est
 visible mais **volontairement désactivé** (aucun envoi réel, aucun faux message de succès).
+
+## Démonstration locale complète (LocalWP, Windows)
+
+Pour montrer **le vrai WordPress et son administration** en réunion, sur un portable Windows, **hors ligne** :
+
+- **[docs/windows-localwp-setup.md](docs/windows-localwp-setup.md)** — installation pas à pas (import d'un `.zip` LocalWP, ou méthode de secours), vérifications, réinitialisation, ce qui est testé / non testé ;
+- **[docs/client-demo-script.md](docs/client-demo-script.md)** — déroulé de démonstration de 10 à 15 minutes ;
+- **[docs/client-demo-guide-fr.md](docs/client-demo-guide-fr.md)** — guide express en français pour les administrateurs de l'association.
+
+Le paquet d'import contient une base de données : il n'est **pas versionné** (`dist/` est ignoré) et se reconstruit avec `./tools/localwp/build-import-package.sh`. L'aperçu Vercel (`preview-dist/`) n'est pas concerné.
 
 ## Ce qu'il reste à obtenir du client
 

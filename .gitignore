@@ -94,3 +94,8 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+# --- LocalWP demo tooling (tools/localwp/) --------------------------
+# Build sandbox and generated import package (contains a database).
+/.localwp-build/
+/dist/
