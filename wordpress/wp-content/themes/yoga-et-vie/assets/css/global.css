@@ -303,3 +303,16 @@ main > .wp-block-post-content > .alignfull,
 main > .wp-block-post-content > .alignfull + * {
 	margin-block-start: 0;
 }
+
+/* ---------- Espacement au-dessus d'une boucle de contenus ----------
+ * Le bloc « Boucle de requête » n'a pas de réglage d'espacement natif : un
+ * style en ligne sur son conteneur n'est pas régénéré par l'éditeur, qui
+ * « réparait » alors le bloc en réinitialisant sa grille (cartes empilées).
+ * Une classe est conservée telle quelle par l'éditeur ; même rendu qu'avant. */
+.wp-block-query.yev-mt-50 {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.wp-block-query.yev-mt-60 {
+	margin-top: var(--wp--preset--spacing--60);
+}

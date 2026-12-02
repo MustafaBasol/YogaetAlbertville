@@ -24,8 +24,9 @@ function yev_theme_setup(): void {
 		)
 	);
 
-	// Styles shared between front end and editor so the editor is WYSIWYG.
-	add_editor_style( 'assets/css/global.css' );
+	// Styles shared between front end and editor so the editor is WYSIWYG
+	// (global.css), plus a few editor-only adjustments (editor.css).
+	add_editor_style( array( 'assets/css/global.css', 'assets/css/editor.css' ) );
 
 	// A page "chapô" (excerpt) is used as the page introduction and as the
 	// meta description (see inc/seo.php).

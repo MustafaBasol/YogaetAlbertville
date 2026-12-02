@@ -43,6 +43,7 @@ Le dépôt ne contient **que notre code** (thème, extension, outillage, documen
 ├── tools/
 │   ├── local-preview.sh          Aperçu local sans Docker (WordPress + SQLite + serveur PHP)
 │   ├── seed-demo-content.php     Création du contenu de démonstration (WP-CLI)
+│   ├── fix-stored-content.php    Met à niveau le contenu DÉJÀ en base après une évolution du balisage (WP-CLI, simulation par défaut)
 │   ├── remove-demo-content.php   Suppression du contenu de démonstration (WP-CLI)
 │   ├── validate-theme.php        Validation statique du thème (CI)
 │   ├── router.php                Routeur du serveur PHP intégré (aperçu local)
@@ -120,7 +121,8 @@ npm run lint:css         # Stylelint
 # Avec un site local lancé (option A ou B) :
 npm install --no-save playwright axe-core
 npm run qa:site          # captures 375/768/1024/1440 px, débordement horizontal, titres, axe-core WCAG 2.2 AA
-npm run qa:blocks        # ouvre l'éditeur WordPress et vérifie qu'aucun bloc n'est « invalide »
+npm run qa:blocks        # ouvre l'éditeur WordPress et vérifie qu'aucun bloc n'est « invalide » ni « réparé en silence »
+npm run qa:parity        # compare chaque section de l'éditeur et du site public (voir docs/editor-parity.md)
 ```
 
 La CI GitHub Actions (`.github/workflows/ci.yml`) exécute les contrôles PHP, le validateur de thème, Stylelint et un garde-fou contre les fichiers sensibles.

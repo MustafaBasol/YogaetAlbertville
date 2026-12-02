@@ -69,6 +69,7 @@ mkdir -p "$C/mu-plugins" "$C/yev-demo" "$C/languages"
 cp "$YEV_LOCALWP/mu-plugins/yev-demo-support.php" "$C/mu-plugins/"
 cp "$YEV_LOCALWP/seed/"*.php "$C/yev-demo/"
 cp "$YEV_ROOT/tools/seed-demo-content.php" "$C/yev-demo/seed-demo-content.php"   # le seeder existant, non modifié
+cp "$YEV_ROOT/tools/fix-stored-content.php" "$C/yev-demo/fix-stored-content.php"   # mise à niveau du contenu déjà enregistré
 cp -a "$YEV_ROOT/tools/demo-content" "$C/yev-demo/demo-content"
 cp -a "$YEV_LOCALWP/demo-photos" "$C/yev-demo/demo-photos"
 

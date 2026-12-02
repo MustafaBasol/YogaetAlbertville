@@ -29,8 +29,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":21,"query":{"perPage":30,"pages":0,"offset":0,"postType":"yev_cours","order":"asc","orderBy":"title","author":"","search":"","exclude":[],"sticky":"","inherit":false},"align":"wide","className":"is-style-schedule","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-query alignwide is-style-schedule" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:post-template -->
+<!-- wp:query {"queryId":21,"query":{"perPage":30,"pages":0,"offset":0,"postType":"yev_cours","order":"asc","orderBy":"title","author":"","search":"","exclude":[],"sticky":"","inherit":false},"align":"wide","className":"is-style-schedule yev-mt-50","layout":{"type":"default"}} -->
+<div class="wp-block-query alignwide is-style-schedule yev-mt-50"><!-- wp:post-template -->
 <!-- wp:group {"className":"yev-schedule-row","layout":{"type":"default"}} -->
 <div class="wp-block-group yev-schedule-row"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"yoga-et-vie/field","args":{"key":"when"}}}},"className":"yev-schedule-row__when"} -->
 <p class="yev-schedule-row__when"></p>

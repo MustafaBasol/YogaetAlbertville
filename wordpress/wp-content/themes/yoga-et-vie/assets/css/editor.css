@@ -1,0 +1,20 @@
+/*
+ * Yoga et Vie — éditeur de blocs uniquement.
+ *
+ * L'éditeur charge aussi global.css (voir inc/setup.php) : ce fichier ne
+ * contient que ce qui sert à rapprocher l'éditeur du site public, sans jamais
+ * modifier le site visible par les visiteurs.
+ */
+
+/* Bloc « Extrait » : l'éditeur ajoute une invite « Ajouter le texte du lien
+ * “Lire la suite” » dans la première carte. Le site n'affiche pas ce lien. */
+.wp-block-post-excerpt__more-text {
+	display: none;
+}
+
+/* « Aucun résultat » (message affiché uniquement quand la liste est vide) :
+ * l'éditeur l'affiche en permanence sous les cartes. On le masque tant qu'il
+ * n'est pas sélectionné ; il reste modifiable depuis la vue en liste. */
+.wp-block-query-no-results:not(.is-selected, .has-child-selected) {
+	display: none;
+}

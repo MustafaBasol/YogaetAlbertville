@@ -1,7 +1,8 @@
 ﻿<#
 .SYNOPSIS
   Copie le thème, l'extension et les fichiers de démonstration Yoga et Vie dans un
-  site LocalWP existant (méthode « manuelle » / de secours).
+  site LocalWP existant : première installation (méthode « manuelle » / de secours) OU
+  mise à jour du thème et de l'extension d'un site déjà en place (relancer le même script).
 
 .DESCRIPTION
   À lancer dans PowerShell depuis le dossier du dépôt (ou du ZIP GitHub décompressé).
@@ -38,6 +39,7 @@ $Copies = @(
 	@('tools\localwp\mu-plugins\yev-demo-support.php',    'mu-plugins\yev-demo-support.php'),
 	@('tools\localwp\seed',                               'yev-demo'),
 	@('tools\seed-demo-content.php',                      'yev-demo\seed-demo-content.php'),
+	@('tools\fix-stored-content.php',                     'yev-demo\fix-stored-content.php'),
 	@('tools\demo-content',                               'yev-demo\demo-content'),
 	@('tools\localwp\demo-photos',                        'yev-demo\demo-photos')
 )
@@ -59,5 +61,9 @@ foreach ($c in $Copies) {
 }
 
 Write-Host ''
-Write-Host 'Fichiers copiés. Étape suivante : dans Local, clic droit sur le site > Open site shell, puis :'
-Write-Host '    wp eval-file wp-content/yev-demo/setup-demo.php'
+Write-Host 'Fichiers copiés (la base de données et vos réglages ne sont PAS touchés). Étape suivante : dans Local,'
+Write-Host 'clic droit sur le site > Open site shell, puis :'
+Write-Host '  - première installation :   wp eval-file wp-content/yev-demo/setup-demo.php'
+Write-Host '  - mise à jour d''un site déjà installé :'
+Write-Host '        wp eval-file wp-content/yev-demo/fix-stored-content.php          (simulation)'
+Write-Host '        wp eval-file wp-content/yev-demo/fix-stored-content.php apply    (application)'

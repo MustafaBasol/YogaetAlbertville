@@ -9,7 +9,7 @@
  *
  * Les coordonnées sont des emplacements « à confirmer » : aucune donnée réelle
  * n'est inventée. Le formulaire est fourni par l'extension « Yoga et Vie —
- * fonctionnalités » (code court [yev_contact_form]).
+ * fonctionnalités » (bloc « Formulaire de contact »).
  *
  * @package YogaEtVie
  */
@@ -26,9 +26,7 @@
 <p>Une question sur les cours, l’inscription ou un événement ? Laissez-nous un message, un membre de l’association vous répondra.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:shortcode -->
-[yev_contact_form]
-<!-- /wp:shortcode --></div>
+<!-- wp:yoga-et-vie/contact-form /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"40%"} -->

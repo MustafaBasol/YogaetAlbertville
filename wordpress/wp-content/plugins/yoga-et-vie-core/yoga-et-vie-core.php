@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Yoga et Vie — fonctionnalités
  * Description:       Contenus structurés du site Yoga et Vie : fiches cours (jour, horaire, niveau, lieu…), informations d'événement, formulaire de contact et réglages. Indépendant du thème pour que les contenus survivent à un changement de thème.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            Yoga et Vie Albertville
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YEV_CORE_VERSION', '0.1.0' );
+define( 'YEV_CORE_VERSION', '0.1.1' );
 define( 'YEV_CORE_FILE', __FILE__ );
 define( 'YEV_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'YEV_CORE_URL', plugin_dir_url( __FILE__ ) );

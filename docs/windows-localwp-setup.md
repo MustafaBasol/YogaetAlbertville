@@ -19,6 +19,7 @@ The package and scripts were built and tested **on Linux** (PHP 8.3, MariaDB 10.
 | All 10 demo scenarios in the real admin UI, then reset by button | ✅ tested (Linux, Chromium). Caveat: the image swap was driven through the editor’s API, not by clicking *Remplacer ▸ Ouvrir la médiathèque* (standard WordPress UI, to rehearse once) |
 | French admin, Europe/Paris, French dates, contact form in demo mode, no e-mail, no external requests (HTTP and browser) | ✅ tested (Linux) — *French admin is complete only after the online step in §4.4, see below* |
 | Manual (fallback) setup with `wp eval-file` | ✅ tested (Linux) |
+| **Editor ⇄ public site parity** (6 pages, widths 1440/1920/1000 px, Tablet/Mobile preview, no block silently migrated) and the **update of an existing install** (old package → copy files → `fix-stored-content.php`, user edits/accounts/settings kept) | ✅ tested (Linux, Chromium) — see §11 and [editor-parity.md](editor-parity.md) |
 | **LocalWP accepts and imports this ZIP** | ⚠️ **NOT verified.** The format (one `.sql` at the root + `wp-content/`) follows what LocalWP staff say Local needs; the official page could not be fetched from the build environment |
 | LocalWP installer, site creation, hosts-file prompt, Site Shell, “One-click admin” on Windows 11 | ⚠️ not tested |
 | `install-into-local-site.ps1` (PowerShell) | ⚠️ not tested (manual copy gives the same result) |
@@ -102,6 +103,7 @@ Then continue with **§4.4** (French).
      | `tools\localwp\mu-plugins\yev-demo-support.php` | `mu-plugins\yev-demo-support.php` (create `mu-plugins` if missing) |
      | contents of `tools\localwp\seed\` | `yev-demo\` (create it) |
      | `tools\seed-demo-content.php` | `yev-demo\seed-demo-content.php` |
+     | `tools\fix-stored-content.php` | `yev-demo\fix-stored-content.php` |
      | `tools\demo-content` (folder) | `yev-demo\demo-content` |
      | `tools\localwp\demo-photos` (folder) | `yev-demo\demo-photos` |
 5. Site shell (right-click the site → **Open site shell**), **with Internet**:
@@ -192,7 +194,39 @@ With Internet access to `wordpress.org`, the build embeds the **complete** Frenc
 | Forgot the `demo-admin` password | Site shell: `wp user update demo-admin --user_pass="NewPassword"`. |
 | Contact form: “error” instead of “demo mode” | Someone ticked “Envoi des messages” in *Réglages ▸ Yoga et Vie*; untick it (e-mail is blocked in the demo anyway). |
 
-## 11. Security notes
+## 11. Update an existing LocalWP site (theme/plugin files only — no re-import)
+
+Use this when the theme/plugin changed (for example the **editor parity fix**: cards stacked in the editor, “Fiche Yoga et Vie” placeholders, raw contact shortcode). It replaces **files** and runs one small script on the pages **already in your database**. Your accounts, passwords, settings, uploaded media and the edits already made are kept; nothing is re-imported.
+
+1. **Backup (30 seconds, optional but recommended).** Local → right-click the site → **Open site shell**:
+   ```
+   wp db export ../../sauvegarde-avant-maj.sql
+   ```
+   (written in the site folder, outside the repository).
+2. **Get the new files.** GitHub → branch **`claude/tender-mayer-25xspk`** → **Code ▸ Download ZIP** → extract over `C:\YogaDemo\repo` (replace the old folder).
+3. **Copy the files** — the same script as the installation, run again (it only copies files):
+   ```
+   cd C:\YogaDemo\repo
+   powershell -ExecutionPolicy Bypass -File .\tools\localwp\windows\install-into-local-site.ps1 -SitePath "C:\Users\You\Local Sites\yoga-et-vie-demo"
+   ```
+   ⚠️ untested on Windows. **By hand instead:** overwrite, in `…\app\public\wp-content\`, the folders/files listed in the table of §4B (theme, plugin, `mu-plugins\yev-demo-support.php`, `yev-demo\…`). Accept “Replace the files in the destination”. New files appear (`themes\yoga-et-vie\assets\css\editor.css`, `plugins\yoga-et-vie-core\assets\editor-bindings.js`, `yev-demo\fix-stored-content.php`).
+4. **Upgrade the stored pages** (site shell). First a **dry run** — it lists what would change and writes nothing:
+   ```
+   wp eval-file wp-content/yev-demo/fix-stored-content.php
+   ```
+   Expected on the demo site: *Accueil*, *Les cours* (cards grid / schedule) and *Contact* (form block). Then apply:
+   ```
+   wp eval-file wp-content/yev-demo/fix-stored-content.php apply
+   ```
+   Running it again says “Rien à corriger”. Each changed page keeps its previous version in **Révisions**.
+5. **Refresh** the browser tabs with **Ctrl + F5** (the theme/plugin version is now 0.1.1, so the CSS/JS reload by themselves; the hard refresh is a safety).
+6. **Check** in the admin: **Pages ▸ Accueil** → the three event cards are **side by side**, with real dates (“Samedi 19 décembre 2026 · 14h – 17h”), not “Fiche Yoga et Vie”; **Les cours** → schedule rows with days/times; **Contact** → the real form instead of `[yev_contact_form]`. Resize the browser window: the cards stack only when the canvas is really narrow, exactly like the public site.
+
+Alternatives: **Outils ▸ Démo : réinitialiser** also gives corrected pages (but erases your edits); or delete the site and import the new ZIP (way A).
+
+If you only changed files and skip step 4, the old pages still open with stacked cards **and the editor may save that degraded layout** — do step 4.
+
+## 12. Security notes
 
 - No password is stored in the repository, the ZIP or these documents. The package’s `demo-admin` password is random and discarded; you choose yours on your laptop.
 - Nothing from the old Joomla site is imported; the package contains only this repository’s theme/plugin, the demo content, the official logo and generated illustrations.

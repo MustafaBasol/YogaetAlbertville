@@ -133,6 +133,34 @@ function yev_contact_form_shortcode(): string {
 add_shortcode( 'yev_contact_form', 'yev_contact_form_shortcode' );
 
 /**
+ * The same form as a block, so the editor shows the real form instead of the
+ * raw "[yev_contact_form]" shortcode. Rendered on the server, no JavaScript
+ * of its own: WordPress previews it automatically ("autoRegister").
+ */
+function yev_register_contact_form_block(): void {
+	wp_register_style( 'yev-contact-form', YEV_CORE_URL . 'assets/contact-form.css', array(), YEV_CORE_VERSION );
+
+	register_block_type(
+		'yoga-et-vie/contact-form',
+		array(
+			'api_version'     => 3,
+			'title'           => __( 'Formulaire de contact', 'yoga-et-vie-core' ),
+			'description'     => __( 'Le formulaire de contact du site (mode démonstration tant que l’envoi n’est pas activé dans Réglages › Yoga et Vie).', 'yoga-et-vie-core' ),
+			'category'        => 'widgets',
+			'icon'            => 'email',
+			'supports'        => array(
+				'autoRegister' => true,
+				'html'         => false,
+				'multiple'     => false,
+			),
+			'style_handles'   => array( 'yev-contact-form' ),
+			'render_callback' => 'yev_contact_form_shortcode',
+		)
+	);
+}
+add_action( 'init', 'yev_register_contact_form_block' );
+
+/**
  * Prints a labelled input.
  *
  * @param string               $name         Field name / id.

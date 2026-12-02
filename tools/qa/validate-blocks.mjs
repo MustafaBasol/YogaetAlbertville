@@ -9,7 +9,9 @@
  *   npm install --no-save playwright
  *   node tools/qa/validate-blocks.mjs [baseUrl] [user] [password]
  */
-const { chromium } = await import( process.env.PLAYWRIGHT_MODULE || 'playwright' );
+import { createRequire } from 'node:module';
+
+const { chromium } = createRequire( import.meta.url )( process.env.PLAYWRIGHT_MODULE || 'playwright' );
 
 const base = ( process.argv[ 2 ] || 'http://localhost:8888' ).replace( /\/$/, '' );
 const user = process.argv[ 3 ] || 'admin';
@@ -17,6 +19,17 @@ const pass = process.argv[ 4 ] || 'admin';
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
+
+// A block whose saved markup does not match what the editor would generate is
+// "updated" silently (isValid stays true!) and can lose attributes — e.g. a
+// Post Template grid reset to a single column. Catch those too.
+const silentlyUpdated = new Set();
+page.on( 'console', ( msg ) => {
+	const text = msg.text();
+	if ( text.startsWith( 'Updated Block' ) || text.includes( 'Block successfully updated' ) ) {
+		silentlyUpdated.add( text.match( /core\/[a-z-]+|[a-z0-9-]+\/[a-z0-9-]+/ )?.[ 0 ] || text.slice( 0, 60 ) );
+	}
+} );
 
 await page.goto( `${ base }/wp-login.php` );
 await page.fill( '#user_login', user );
@@ -63,7 +76,12 @@ const report = await page.evaluate( async () => {
 	return { problems, count, sources: sources.length };
 } );
 
+await new Promise( ( resolve ) => setTimeout( resolve, 500 ) );
 await browser.close();
+
+if ( silentlyUpdated.size ) {
+	report.problems.push( `blocs « mis à jour » silencieusement par l'éditeur (balisage différent de save()) : ${ [ ...silentlyUpdated ].join( ', ' ) } — lancez tools/fix-stored-content.php ou corrigez le balisage` );
+}
 
 console.log( `${ report.sources } contenus, ${ report.count } blocs analysés.` );
 if ( report.problems.length ) {

@@ -34,7 +34,7 @@ cp -a "$YEV_ROOT/wordpress/wp-content/themes/yoga-et-vie" "$C/themes/"
 cp -a "$YEV_ROOT/wordpress/wp-content/plugins/yoga-et-vie-core" "$C/plugins/"
 cp "$YEV_LOCALWP/mu-plugins/yev-demo-support.php" "$C/mu-plugins/"
 cp -a "$YEV_LOCALWP/seed/." "$C/yev-demo/"
-cp "$YEV_ROOT/tools/seed-demo-content.php" "$C/yev-demo/"
+cp "$YEV_ROOT/tools/seed-demo-content.php" "$YEV_ROOT/tools/fix-stored-content.php" "$C/yev-demo/"
 cp -a "$YEV_ROOT/tools/demo-content" "$C/yev-demo/demo-content"
 cp -a "$YEV_LOCALWP/demo-photos" "$C/yev-demo/demo-photos"
 

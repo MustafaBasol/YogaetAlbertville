@@ -148,6 +148,21 @@ function yev_register_block_bindings(): void {
 add_action( 'init', 'yev_register_block_bindings' );
 
 /**
+ * Editor-only counterpart of the source (shows the real values instead of
+ * the generic "Fiche Yoga et Vie" placeholder). No visitor-facing JavaScript.
+ */
+function yev_enqueue_editor_bindings(): void {
+	wp_enqueue_script(
+		'yev-editor-bindings',
+		YEV_CORE_URL . 'assets/editor-bindings.js',
+		array( 'wp-blocks', 'wp-data', 'wp-core-data', 'wp-date' ),
+		YEV_CORE_VERSION,
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'yev_enqueue_editor_bindings' );
+
+/**
  * Binding callback.
  *
  * @param array<string, mixed> $source_args Binding args ("key", optional "fallback").

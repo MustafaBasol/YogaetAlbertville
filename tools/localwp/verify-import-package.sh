@@ -168,6 +168,11 @@ if [[ "${RUN_UI:-0}" == "1" ]]; then
 	else
 		bad "scénarios de démonstration"
 	fi
+	# Les scénarios se terminent par une réinitialisation : contenu d'origine, donc le bon moment pour la parité.
+	echo "== Parité éditeur / site public + validité des blocs =="
+	export PLAYWRIGHT_MODULE="${PLAYWRIGHT_MODULE:-playwright}"
+	if node "$YEV_ROOT/tools/qa/validate-blocks.mjs" "$BASE" demo-admin "$UI_PW" >"$WORK/blocks.log" 2>&1; then ok "aucun bloc invalide ni réparé en silence ($(head -1 "$WORK/blocks.log"))"; else bad "blocs : $(tail -3 "$WORK/blocks.log")"; fi
+	if PARITY_PAGES=accueil,le-yoga,les-cours,association,infos-pratiques,contact PARITY_WIDTHS=1440,1000 node "$YEV_ROOT/tools/qa/editor-parity.mjs" "$BASE" demo-admin "$UI_PW" "$WORK/parity" >"$WORK/parity.log" 2>&1; then ok "parité éditeur / site : 6 pages × 2 largeurs"; else bad "parité : $(grep -E '✘|·' "$WORK/parity.log" | head -6)"; fi
 fi
 
 echo

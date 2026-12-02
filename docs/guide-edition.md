@@ -31,6 +31,7 @@ Menu **Cours & planning**.
 - Dans l'encadré **Informations pratiques** (colonne de droite) : jour, début, fin, niveau / public, enseignant·e, lieu, info pratique.
 - Un champ laissé vide s'affiche « à confirmer » sur le site.
 - Le **planning** (page Les cours et page d'accueil) se met à jour automatiquement et se trie par jour et heure.
+- Dans l'éditeur d'une page, le planning et les cartes affichent les vrais jours, horaires et lieux ; ils **ne se modifient pas dans la page** mais ici, dans la fiche du cours.
 - Pour retirer un cours : **Mettre à la corbeille**.
 
 ## Publier un événement ou une actualité

@@ -17,7 +17,8 @@
 		"preview": "./tools/local-preview.sh",
 		"preview:export": "./tools/export-static-preview.sh",
 		"qa:site": "node tools/qa/check-site.mjs",
-		"qa:blocks": "node tools/qa/validate-blocks.mjs"
+		"qa:blocks": "node tools/qa/validate-blocks.mjs",
+		"qa:parity": "node tools/qa/editor-parity.mjs"
 	},
 	"devDependencies": {
 		"stylelint": "^16.10.0",
