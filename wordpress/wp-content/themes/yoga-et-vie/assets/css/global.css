@@ -127,6 +127,44 @@ a:hover {
 	border-top: 1px solid rgb(250 246 239 / 18%);
 }
 
+/* Lien « Espace administration » : une ligne discrète sous la barre existante
+ * (elle-même inchangée). Texte lisible mais atténué ; cible de clic ≥ 24 px. */
+.site-footer .yev-admin-link {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	text-align: left;
+}
+
+.site-footer .yev-admin-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	min-height: 1.5rem;
+	padding-block: 0.25rem;
+	color: var(--wp--preset--color--beige);
+	text-decoration: none;
+	opacity: 0.85;
+}
+
+.site-footer .yev-admin-link a:hover,
+.site-footer .yev-admin-link a:focus-visible {
+	color: var(--wp--preset--color--cream);
+	text-decoration: underline;
+	opacity: 1;
+}
+
+.site-footer .yev-admin-link__icon {
+	flex: none;
+}
+
+@media (min-width: 40rem) {
+	.site-footer .yev-admin-link {
+		text-align: right;
+	}
+}
+
 /* ---------- Shared components ---------- */
 
 /* Small pill label, e.g. "Lundi · 18h30". */

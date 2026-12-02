@@ -123,6 +123,7 @@ npm install --no-save playwright axe-core
 npm run qa:site          # captures 375/768/1024/1440 px, débordement horizontal, titres, axe-core WCAG 2.2 AA
 npm run qa:blocks        # ouvre l'éditeur WordPress et vérifie qu'aucun bloc n'est « invalide » ni « réparé en silence »
 npm run qa:parity        # compare chaque section de l'éditeur et du site public (voir docs/editor-parity.md)
+node tools/qa/check-admin-link.mjs   # lien « Espace administration » du pied de page : href, même onglet, contraste, cible, mobile, clavier
 ```
 
 La CI GitHub Actions (`.github/workflows/ci.yml`) exécute les contrôles PHP, le validateur de thème, Stylelint et un garde-fou contre les fichiers sensibles.

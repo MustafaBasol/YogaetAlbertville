@@ -30,6 +30,7 @@ hébergement définitif.
 | --- | --- |
 | ✅ Pages incluses | Accueil, Le yoga, Les cours (+ chaque fiche cours), L'association, Événements & actualités (+ chaque article), Infos pratiques, Contact, Mentions légales, Politique de confidentialité, page 404 |
 | ✅ Fonctionne | Navigation interne, menu mobile (ouverture/fermeture), polices et images, mise en page responsive |
+| ➖ Retiré volontairement | Le lien « Espace administration » du pied de page (il n'a aucune cible dans un export statique) : `postprocess-static-preview.mjs` le supprime et fait échouer l'export s'il en reste un. |
 | ❌ Ne fonctionne pas | `wp-admin` (aucun panneau n'est exporté ni accessible), l'envoi réel du formulaire de contact (désactivé volontairement, voir ci-dessous), la recherche (retire une page de résultats dynamique), la création de contenu |
 | 🔒 Confidentialité | `robots.txt` interdit toute exploration, chaque page porte `<meta name="robots" content="noindex, nofollow">`, en-tête `X-Robots-Tag` ajouté par `vercel.json` |
 

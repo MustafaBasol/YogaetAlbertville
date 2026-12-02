@@ -20,6 +20,7 @@ define( 'YEV_THEME_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
 
 require_once get_theme_file_path( 'inc/setup.php' );
 require_once get_theme_file_path( 'inc/assets.php' );
+require_once get_theme_file_path( 'inc/admin-link.php' );
 require_once get_theme_file_path( 'inc/block-styles.php' );
 require_once get_theme_file_path( 'inc/patterns.php' );
 require_once get_theme_file_path( 'inc/seo.php' );

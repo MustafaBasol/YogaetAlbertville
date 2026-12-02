@@ -6,6 +6,8 @@
  *    the "generator" tag);
  *  - rewrites any leftover absolute http://localhost:PORT string to a
  *    root-relative path, so the export works under any Vercel domain;
+ *  - removes the footer's "Espace administration" link (class "yev-admin-link"):
+ *    there is no WordPress behind a static export, so the link would be dead;
  *  - disables the contact form's real submission (no admin-post.php target
  *    exists statically) without faking a successful send.
  *
@@ -60,6 +62,7 @@ const textFiles = files.filter((f) => /\.(html|css|js|xml|txt|json)$/.test(f));
 const QUERY_SUFFIX = /(\.(?:css|js))(?:\?|%3[Ff])[^"'()\s]*/g;
 
 let formsDisabled = 0;
+let adminLinksRemoved = 0;
 let noindexed = 0;
 
 for (const file of htmlFiles) {
@@ -91,6 +94,14 @@ for (const file of htmlFiles) {
 	html = html
 		.replace(/href=(["'])index\.html\1/g, 'href=$1./$1')
 		.replace(/href=(["'])([^"'>]*\/)index\.html\1/g, 'href=$1$2$1');
+
+	// The footer's "Espace administration" link (inc/admin-link.php) has no
+	// target in a static export: remove it (the rest of the footer is untouched).
+	const withoutAdminLink = html.replace(/<p class="yev-admin-link">[\s\S]*?<\/p>\s*/g, '');
+	if (withoutAdminLink !== html) {
+		html = withoutAdminLink;
+		adminLinksRemoved++;
+	}
 
 	// Disable the contact form's real submission — visual form kept, but it
 	// can no longer POST anywhere, and we do not fake a successful send.
@@ -132,13 +143,18 @@ for (const file of textFiles) {
 	if (changed) fs.writeFileSync(file, content);
 }
 
-console.log(`Post-traitement : ${noindexed} page(s) HTML, ${formsDisabled} formulaire(s) désactivé(s), ${renamed} fichier(s) renommé(s) (suppression des "?ver=…").`);
+console.log(`Post-traitement : ${noindexed} page(s) HTML, ${formsDisabled} formulaire(s) désactivé(s), ${adminLinksRemoved} lien(s) « Espace administration » retiré(s), ${renamed} fichier(s) renommé(s) (suppression des "?ver=…").`);
 
 // Sanity check: fail loudly if the banned origin string survives anywhere.
 const leftovers = [];
 for (const file of textFiles) {
 	const content = fs.readFileSync(file, 'utf8');
-	if (content.includes(baseUrl) || content.includes('wp-admin/admin-post.php') || content.includes('wp-login.php')) {
+	if (
+		content.includes(baseUrl) ||
+		content.includes('wp-admin/admin-post.php') ||
+		content.includes('wp-login.php') ||
+		(file.endsWith('.html') && (content.includes('yev-admin-link') || /<a\b[^>]*href=["'][^"']*\/wp-admin\b/i.test(content)))
+	) {
 		leftovers.push(file);
 	}
 }

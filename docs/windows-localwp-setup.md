@@ -20,6 +20,7 @@ The package and scripts were built and tested **on Linux** (PHP 8.3, MariaDB 10.
 | French admin, Europe/Paris, French dates, contact form in demo mode, no e-mail, no external requests (HTTP and browser) | ✅ tested (Linux) — *French admin is complete only after the online step in §4.4, see below* |
 | Manual (fallback) setup with `wp eval-file` | ✅ tested (Linux) |
 | **Editor ⇄ public site parity** (6 pages, widths 1440/1920/1000 px, Tablet/Mobile preview, no block silently migrated) and the **update of an existing install** (old package → copy files → `fix-stored-content.php`, user edits/accounts/settings kept) | ✅ tested (Linux, Chromium) — see §11 and [editor-parity.md](editor-parity.md) |
+| **Footer “Espace administration” link** (admin_url(), same tab, contrast 6.15:1, ≥ 24 px target, 320–1440 px, keyboard focus, customised footer, removed from the static export) and the **files-only update** (database checksum identical before/after) | ✅ tested (Linux, Chromium) |
 | **LocalWP accepts and imports this ZIP** | ⚠️ **NOT verified.** The format (one `.sql` at the root + `wp-content/`) follows what LocalWP staff say Local needs; the official page could not be fetched from the build environment |
 | LocalWP installer, site creation, hosts-file prompt, Site Shell, “One-click admin” on Windows 11 | ⚠️ not tested |
 | `install-into-local-site.ps1` (PowerShell) | ⚠️ not tested (manual copy gives the same result) |
@@ -133,6 +134,7 @@ Log in as `demo-admin`, then tick:
 - [ ] **Événements** shows 3 events with French dates (e.g. “samedi 19 décembre 2026”).
 - [ ] **Contact** form: fill it in, send → says it is in demo mode and nothing was sent.
 - [ ] **Réglages ▸ Général**: timezone *Paris*, date format “2 décembre 2026”.
+- [ ] Footer: a small **🔒 Espace administration** link under the legal links; clicking it opens the WordPress login **in the same tab**.
 - [ ] **Outils ▸ Démo : réinitialiser** exists.
 - [ ] Switch Wi-Fi off, restart the site in Local, reload the pages and the admin: everything still works, no long waits ⚠️.
 
@@ -195,6 +197,8 @@ With Internet access to `wordpress.org`, the build embeds the **complete** Frenc
 | Contact form: “error” instead of “demo mode” | Someone ticked “Envoi des messages” in *Réglages ▸ Yoga et Vie*; untick it (e-mail is blocked in the demo anyway). |
 
 ## 11. Update an existing LocalWP site (theme/plugin files only — no re-import)
+
+> **Which steps do I need?** Step 4 (`fix-stored-content.php`) is only for releases that change the *markup of pages already saved* (the editor-parity release). **Files-only releases — such as the footer “Espace administration” link — need steps 1, 2, 3 and 5 only: no command, no database change.** Running step 4 anyway is harmless (“Rien à corriger”).
 
 Use this when the theme/plugin changed (for example the **editor parity fix**: cards stacked in the editor, “Fiche Yoga et Vie” placeholders, raw contact shortcode). It replaces **files** and runs one small script on the pages **already in your database**. Your accounts, passwords, settings, uploaded media and the edits already made are kept; nothing is re-imported.
 
