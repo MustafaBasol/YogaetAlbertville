@@ -1038,3 +1038,107 @@
 5. Les dates apparaissent en anglais dans l’environnement local (pack de langue `fr_FR` indisponible hors ligne) ; elles seront en français une fois le pack installé.
 6. « Dernière mise à jour » (mentions légales/confidentialité) n’affiche rien tant que la page n’a pas été modifiée après sa création (bloc Date de publication, type *modified*).
 7. Le bandeau « Site en préparation » (`GEN-06`) et le mode démonstration du formulaire (`CON-02`) se désactivent dans *Réglages › Yoga et Vie*.
+
+<!-- SIMPLIFIED-START -->
+
+## Édition simplifiée du cahier (Yoga-et-Vie-Albertville-Validation-Simplifiee.docx)
+
+Deuxième version destinée à l’association (≈ 40 pages), générée par `tools/client-validation/build_simplified.py` à partir des mêmes données que le cahier complet, qui reste inchangé. **Les références (ACC-02, CRS-03…) sont identiques** : tout ce qui est décrit plus haut (objet WP, pattern, fichiers, méthode) reste valable pour chacune.
+
+**Balises des contrôles de contenu Word (nouvelle édition)** : une section = `<RÉF>|choix|conserver|modifier|supprimer|deplacer` (cases) + **`<RÉF>|contenu`** (zone libre « Nouveau contenu souhaité / modifications ») + `<RÉF>|photo` (nom du fichier, si applicable). Section regroupée : préfixe = références jointes par `+` (ex. `GEN-01+GEN-02|contenu`). Renvoi : `<RÉF>|choix|different` + `<RÉF>|contenu`. Fiches : `CRS-02|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` ; `ENS-01|nom, cours, presentation, photo, info` ; `EVE-01|titre, court, date, horaire, lieu, bouton, texte, photo, info`. Légal : `LEG|<champ>`. Fin de chapitre : `FIN-<CHAPITRE>|contenu`. Demandes générales : `FIN|contenu`.
+
+**Règle d’interprétation** : une zone laissée vide n’est **pas** une validation du contenu provisoire ; seule une case « À conserver » cochée vaut confirmation. Le reste est à revoir avec l’association avant publication.
+
+| Réf. d’origine | Statut dans l’édition simplifiée | Où dans le document | Balises |
+|---|---|---|---|
+| GEN-01 | regroupée (ID conservé dans le titre du groupe) | GEN-01 · GEN-02 — Logo, nom de l’association et slogan | `GEN-01+GEN-02|choix|…, GEN-01+GEN-02|contenu, GEN-01+GEN-02|photo` |
+| GEN-02 | regroupée (ID conservé dans le titre du groupe) | GEN-01 · GEN-02 — Logo, nom de l’association et slogan | `GEN-01+GEN-02|choix|…, GEN-01+GEN-02|contenu, GEN-01+GEN-02|photo` |
+| GEN-03 | retenue (section propre) | GEN-03 — Couleurs et polices | `GEN-03|choix|…, GEN-03|contenu` |
+| GEN-04 | retenue (section propre) | GEN-04 — Bandeau « Envie d’essayer ? » (repris sur plusieurs pages) | `GEN-04|choix|…, GEN-04|contenu` |
+| GEN-05 | traitée en interne — non applicable à la validation par le client (page introuvable / descriptions pour les moteurs de recherche) ; simple mention dans « Éléments que nous gérons pour vous » | GEN-05 · GEN-06 · GEN-07 — Éléments que nous gérons pour vous | `GEN-05+GEN-06+GEN-07|contenu` |
+| GEN-06 | traitée en interne — bandeau de démonstration retiré à la mise en ligne ; mentionné au client | GEN-05 · GEN-06 · GEN-07 — Éléments que nous gérons pour vous | `GEN-05+GEN-06+GEN-07|contenu` |
+| GEN-07 | traitée en interne — non applicable à la validation par le client (page introuvable / descriptions pour les moteurs de recherche) ; simple mention dans « Éléments que nous gérons pour vous » | GEN-05 · GEN-06 · GEN-07 — Éléments que nous gérons pour vous | `GEN-05+GEN-06+GEN-07|contenu` |
+| HDR-01 | regroupée (ID conservé dans le titre du groupe) | HDR-01 · HDR-02 — Menu de navigation (ordinateur et téléphone) | `HDR-01+HDR-02|choix|…, HDR-01+HDR-02|contenu` |
+| HDR-02 | regroupée (ID conservé dans le titre du groupe) | HDR-01 · HDR-02 — Menu de navigation (ordinateur et téléphone) | `HDR-01+HDR-02|choix|…, HDR-01+HDR-02|contenu` |
+| ACC-01 | retenue (section propre) | ACC-01 — Section principale (bandeau d’accueil) | `ACC-01|choix|…, ACC-01|contenu, ACC-01|photo` |
+| ACC-02 | retenue (section propre) | ACC-02 — Présentation de l’association | `ACC-02|choix|…, ACC-02|contenu` |
+| ACC-03 | retenue (section propre) | ACC-03 — Types de cours (quatre cartes) | `ACC-03|choix|…, ACC-03|contenu` |
+| ACC-04 | retenue (section propre) | ACC-04 — Bienfaits de la pratique (cinq blocs) | `ACC-04|choix|…, ACC-04|contenu` |
+| ACC-05 | retenue (section propre) | ACC-05 — Planning de la semaine | `ACC-05|choix|…, ACC-05|contenu` |
+| ACC-06 | retenue (section propre) | ACC-06 — L’association (aperçu) | `ACC-06|choix|…, ACC-06|contenu, ACC-06|photo` |
+| ACC-07 | retenue (section propre) | ACC-07 — Événements à venir (aperçu) | `ACC-07|choix|…, ACC-07|contenu` |
+| ACC-08 | partagée par renvoi (contenu maître ailleurs) | ACC-08 — Bandeau « Envie d’essayer ? » (renvoie à GEN-04) | `ACC-08|choix|different, ACC-08|contenu` |
+| YOG-01 | retenue (section propre) | YOG-01 — Titre de la page | `YOG-01|choix|…, YOG-01|contenu` |
+| YOG-02 | retenue (section propre) | YOG-02 — Qu’est-ce que le yoga ? | `YOG-02|choix|…, YOG-02|contenu, YOG-02|photo` |
+| YOG-03 | partagée par renvoi (contenu maître ailleurs) | YOG-03 — Bienfaits de la pratique (renvoie à ACC-04) | `YOG-03|choix|different, YOG-03|contenu` |
+| YOG-04 | retenue (section propre) | YOG-04 — Citation | `YOG-04|choix|…, YOG-04|contenu` |
+| YOG-05 | retenue (section propre) | YOG-05 — Questions fréquentes | `YOG-05|choix|…, YOG-05|contenu` |
+| YOG-06 | partagée par renvoi (contenu maître ailleurs) | YOG-06 — Bandeau « Envie d’essayer ? » (renvoie à GEN-04) | `YOG-06|choix|different, YOG-06|contenu` |
+| COU-01 | retenue (section propre) | COU-01 — Titre de la page | `COU-01|choix|…, COU-01|contenu` |
+| COU-02 | partagée par renvoi (contenu maître ailleurs) | COU-02 — Planning de la semaine (renvoie à ACC-05) | `COU-02|choix|different, COU-02|contenu` |
+| COU-03 | retenue (section propre) | COU-03 — Choisir son cours (cartes) | `COU-03|choix|…, COU-03|contenu` |
+| COU-04 | partagée par renvoi (contenu maître ailleurs) | COU-04 — Bandeau « Envie d’essayer ? » (renvoie à GEN-04) | `COU-04|choix|different, COU-04|contenu` |
+| FIC-01 | regroupée (ID conservé dans le titre du groupe) | FIC-01 · FIC-02 — Page d’un cours (présentation commune aux 5 cours) | `FIC-01+FIC-02|choix|…, FIC-01+FIC-02|contenu` |
+| FIC-02 | regroupée (ID conservé dans le titre du groupe) | FIC-01 · FIC-02 — Page d’un cours (présentation commune aux 5 cours) | `FIC-01+FIC-02|choix|…, FIC-01+FIC-02|contenu` |
+| FIC-03 | partagée par renvoi (contenu maître ailleurs) | FIC-03 — Bandeau « Envie d’essayer ? » (renvoie à GEN-04) | `FIC-03|choix|different, FIC-03|contenu` |
+| CRS-01 | retenue (section propre) | CRS-01 — Fiche cours : Yoga pour tous | `CRS-01|choix|…, CRS-01|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` |
+| CRS-02 | retenue (section propre) | CRS-02 — Fiche cours : Yoga doux | `CRS-02|choix|…, CRS-02|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` |
+| CRS-03 | retenue (section propre) | CRS-03 — Fiche cours : Yoga débutants | `CRS-03|choix|…, CRS-03|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` |
+| CRS-04 | retenue (section propre) | CRS-04 — Fiche cours : Respiration & relaxation | `CRS-04|choix|…, CRS-04|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` |
+| CRS-05 | retenue (section propre) | CRS-05 — Fiche cours : Yoga — pratique régulière | `CRS-05|choix|…, CRS-05|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` |
+| CRS-06 | regroupée (ID conservé dans le titre du groupe) | CRS-06 · CRS-07 — Fiche cours vierge (à utiliser pour chaque nouveau cours) | `CRS-06|choix|…, CRS-06|nom, court, complet, niveau, jour, debut, fin, lieu, enseignant, photo, info` |
+| CRS-07 | regroupée avec CRS-06 (fiche vierge réutilisable) | CRS-06 · CRS-07 — Fiche cours vierge (à utiliser pour chaque nouveau cours) | `CRS-06|nom … (fiche vierge unique : une copie par cours supplémentaire)` |
+| ASS-01 | retenue (section propre) | ASS-01 — Titre de la page | `ASS-01|choix|…, ASS-01|contenu` |
+| ASS-02 | retenue (section propre) | ASS-02 — Notre histoire | `ASS-02|choix|…, ASS-02|contenu` |
+| ASS-03 | retenue (section propre) | ASS-03 — Nos valeurs (trois blocs) | `ASS-03|choix|…, ASS-03|contenu` |
+| ASS-04 | retenue (section propre) | ASS-04 — Les enseignant·e·s (trois emplacements) | `ASS-04|choix|…, ASS-04|contenu` |
+| ASS-05 | retenue (section propre) | ASS-05 — Rejoindre l’association (adhésion) | `ASS-05|choix|…, ASS-05|contenu` |
+| ASS-06 | partagée par renvoi (contenu maître ailleurs) | ASS-06 — Bandeau « Envie d’essayer ? » (renvoie à GEN-04) | `ASS-06|choix|different, ASS-06|contenu` |
+| ENS-01 | retenue (section propre) | ENS-01 — Fiche enseignant·e n° 1 | `ENS-01|choix|…, ENS-01|nom, cours, presentation, photo, info` |
+| ENS-02 | retenue (section propre) | ENS-02 — Fiche enseignant·e n° 2 | `ENS-02|choix|…, ENS-02|nom, cours, presentation, photo, info` |
+| ENS-03 | retenue (section propre) | ENS-03 — Fiche enseignant·e n° 3 | `ENS-03|choix|…, ENS-03|nom, cours, presentation, photo, info` |
+| ENS-04 | retenue (section propre) | ENS-04 — Fiche enseignant·e (supplémentaire, vierge) | `ENS-04|choix|…, ENS-04|nom, cours, presentation, photo, info` |
+| EVT-01 | retenue (section propre) | EVT-01 — Titre de la page | `EVT-01|choix|…, EVT-01|contenu` |
+| EVT-02 | retenue (section propre) | EVT-02 — Liste des événements et actualités | `EVT-02|choix|…, EVT-02|contenu` |
+| EVT-03 | regroupée (ID conservé dans le titre du groupe) | EVT-03 · EVT-04 — Page d’un événement et page d’une actualité | `EVT-03+EVT-04|choix|…, EVT-03+EVT-04|contenu` |
+| EVT-04 | regroupée (ID conservé dans le titre du groupe) | EVT-03 · EVT-04 — Page d’un événement et page d’une actualité | `EVT-03+EVT-04|choix|…, EVT-03+EVT-04|contenu` |
+| EVE-01 | retenue (section propre) | EVE-01 — Fiche : Assemblée générale de l’association | `EVE-01|choix|…, EVE-01|titre, court, date, horaire, lieu, bouton, texte, photo, info` |
+| EVE-02 | retenue (section propre) | EVE-02 — Fiche : Atelier découverte de la respiration | `EVE-02|choix|…, EVE-02|titre, court, date, horaire, lieu, bouton, texte, photo, info` |
+| EVE-03 | retenue (section propre) | EVE-03 — Fiche : Stage : respirer, s’ancrer | `EVE-03|choix|…, EVE-03|titre, court, date, horaire, lieu, bouton, texte, photo, info` |
+| ACT-01 | retenue (section propre) | ACT-01 — Fiche : Bienvenue sur le nouveau site de Yoga et Vie | `ACT-01|choix|…, ACT-01|titre, court, date, horaire, lieu, bouton, texte, photo, info` |
+| EVE-04 | retenue (section propre) | EVE-04 — Fiche vierge : nouvel événement | `EVE-04|choix|…, EVE-04|titre, court, date, horaire, lieu, bouton, texte, photo, info` |
+| ACT-02 | retenue (section propre) | ACT-02 — Fiche vierge : nouvel article d’actualité | `ACT-02|choix|…, ACT-02|titre, court, date, horaire, lieu, bouton, texte, photo, info` |
+| INF-01 | retenue (section propre) | INF-01 — Titre de la page | `INF-01|choix|…, INF-01|contenu` |
+| INF-02 | retenue (section propre) | INF-02 — Bon à savoir (cinq blocs) | `INF-02|choix|…, INF-02|contenu` |
+| INF-03 | retenue (section propre) | INF-03 — Lieux de pratique (deux cartes) | `INF-03|choix|…, INF-03|contenu` |
+| INF-04 | partagée par renvoi (contenu maître ailleurs) | INF-04 — Questions fréquentes (renvoie à YOG-05) | `INF-04|choix|different, INF-04|contenu` |
+| INF-05 | partagée par renvoi (contenu maître ailleurs) | INF-05 — Bandeau « Envie d’essayer ? » (renvoie à GEN-04) | `INF-05|choix|different, INF-05|contenu` |
+| INF-06 | retenue (section propre) | INF-06 — Tarifs et adhésion | `INF-06|contenu` |
+| INF-07 | retenue (section propre) | INF-07 — Documents PDF à télécharger | `INF-07|contenu, INF-07|photo` |
+| INF-08 | retenue (section propre) | INF-08 — Horaires, coordonnées et autres informations utiles | `INF-08|contenu` |
+| CON-01 | retenue (section propre) | CON-01 — Titre de la page | `CON-01|choix|…, CON-01|contenu` |
+| CON-02 | retenue (section propre) | CON-02 — Formulaire de contact | `CON-02|choix|…, CON-02|contenu` |
+| CON-03 | retenue (section propre) | CON-03 — Coordonnées | `CON-03|choix|…, CON-03|contenu` |
+| CON-04 | partagée par renvoi (contenu maître ailleurs) | CON-04 — Lieux de pratique (renvoie à INF-03) | `CON-04|choix|different, CON-04|contenu` |
+| LEG-01 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| LEG-02 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| LEG-03 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| LEG-04 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| LEG-05 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-01 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-02 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-03 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-04 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-05 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-06 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-07 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| CNF-08 | regroupée (ID conservé dans le titre du groupe) | LEG-01 à LEG-05 · CNF-01 à CNF-08 — Pages concernées (chapitre 9) | `LEG|forme_juridique, siege, rna, contact_email, directeur, credits, donnees_contact, lecteurs, inscriptions, conservation, outils, remarques` |
+| FTR-01 | regroupée (ID conservé dans le titre du groupe) | FTR-01 · FTR-02 · FTR-03 · FTR-04 — Pied de page (en bas de toutes les pages) | `FTR-01+FTR-02+FTR-03+FTR-04|choix|…, FTR-01+FTR-02+FTR-03+FTR-04|contenu` |
+| FTR-02 | regroupée (ID conservé dans le titre du groupe) | FTR-01 · FTR-02 · FTR-03 · FTR-04 — Pied de page (en bas de toutes les pages) | `FTR-01+FTR-02+FTR-03+FTR-04|choix|…, FTR-01+FTR-02+FTR-03+FTR-04|contenu` |
+| FTR-03 | regroupée (ID conservé dans le titre du groupe) | FTR-01 · FTR-02 · FTR-03 · FTR-04 — Pied de page (en bas de toutes les pages) | `FTR-01+FTR-02+FTR-03+FTR-04|choix|…, FTR-01+FTR-02+FTR-03+FTR-04|contenu` |
+| FTR-04 | regroupée (ID conservé dans le titre du groupe) | FTR-01 · FTR-02 · FTR-03 · FTR-04 — Pied de page (en bas de toutes les pages) | `FTR-01+FTR-02+FTR-03+FTR-04|choix|…, FTR-01+FTR-02+FTR-03+FTR-04|contenu` |
+| PHO | retenue (section propre) | PHO — Comment nommer vos fichiers / Inventaire (chapitre 10) | `PHO|droits|oui, PHO|<réf>|fichier, PHO|libre*` |
+
+Autres éléments : `FIN-GEN/ACC/YOG/COU/ASS/EVT/INF/CON/LEG|contenu` remplacent les 4 zones de fin de chapitre du cahier complet ; `FIN|verif|…` = récapitulatif avant envoi. Les captures mobiles MOB-01…06 ne sont pas des références (3 sont reprises au chapitre 1). Les plans de page MAP-* du cahier complet ne sont pas repris (illisibles à cette échelle).
+
+<!-- SIMPLIFIED-END -->
