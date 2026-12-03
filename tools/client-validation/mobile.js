@@ -1,0 +1,11 @@
+const { chromium } = require('playwright'); const OUT=process.argv[2];
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});const p=await ctx.newPage();
+const go=async u=>{await p.goto('http://localhost:8888/'+u,{waitUntil:'networkidle'});};
+const sec=async(i,name,ec=true)=>{const bx=await p.evaluate(i=>{const m=document.querySelector('main');const l=[];const e=m.querySelector('.entry-content');[...m.children].forEach(k=>{if(k===e)[...k.children].forEach(c=>l.push(c));else l.push(k)});const r=l[i].getBoundingClientRect();return{y:r.top+scrollY,h:r.height}},i);await p.screenshot({path:`${OUT}/${name}.jpg`,type:'jpeg',quality:86,fullPage:true,clip:{x:0,y:bx.y,width:390,height:Math.min(bx.h,1500)}})};
+await go('');await p.screenshot({path:`${OUT}/MOB-01.jpg`,type:'jpeg',quality:86});
+await p.click('.wp-block-navigation__responsive-container-open');await p.waitForTimeout(500);await p.screenshot({path:`${OUT}/MOB-02.jpg`,type:'jpeg',quality:86});
+await go('');await sec(4,'MOB-03');
+await go('contact/');await sec(1,'MOB-04');
+await go('cours/yoga-doux/');await p.screenshot({path:`${OUT}/MOB-05.jpg`,type:'jpeg',quality:86,fullPage:false});
+await go('association/');await sec(3,'MOB-06');
+await b.close();})();
